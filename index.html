@@ -1,7 +1,32 @@
+
+1 de 12.948
+loopera
+Recibidos
+
+cami cerquetti
+Archivos adjuntos
+10:12 (hace 1 hora)
+ 
+4
+
+cami cerquetti
+11:20 (hace 18 minutos)
+Loopera
+
+cami cerquetti <camilacerquetti18@gmail.com>
+Archivos adjuntos
+11:39 (hace 0 minutos)
+para Mail
+
+ Un archivo adjunto
+  •  Analizados por Gmail
+index.html
+100 %
+Este archivo se ha compartido contigo. No introduzcas información sensible ni hagas clic en enlaces que no reconozcas.
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loopera</title>
-<meta name="claude:search" content="Loopera es una loop station digital de 4 pistas con metrónomo, ritmos, efectos y proyectos guardados. Se graba teclado, guitarra y voz en capas que se repiten sincronizadas, y se descarga la mezcla en WAV. Parece una pedalera looper.">
+<meta name="claude:search" content="Loopera es una loop station digital de hasta 12 pistas con metrónomo, ritmos, efectos y proyectos guardados. Se graba teclado, guitarra y voz en capas que se repiten sincronizadas, y se descarga la mezcla en WAV. Parece una pedalera looper.">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#23262d">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -16,7 +41,7 @@ button:disabled{opacity:.4}button:focus-visible{outline:3px solid #fff}
 .t{background:#2d3139;border-top:4px solid var(--k);border-radius:8px;padding:10px;display:grid;gap:8px;justify-items:center}
 .rec{width:96px;height:96px;border-radius:50%;flex:none;border:6px solid var(--k);background:#1a1c21}
 .rec.on{background:#e5484d;border-color:#ff8a8e}.t .row{width:100%}.t button:not(.rec){padding:8px 2px;font-size:13px}
-select,.opt input[type=number]{background:#3a3f49;color:#eef0f2;border:0;border-radius:8px;padding:10px;font:15px system-ui;width:100%;min-width:0}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.opt label{margin:0}#bar{position:fixed;left:0;right:0;bottom:0;background:#1a1c21;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}#bar button{padding:20px 4px;touch-action:manipulation}main{padding-bottom:96px!important}button{user-select:none;-webkit-user-select:none}.t label{margin:0;width:100%;font-size:12px}.t.sel{outline:2px solid var(--k)}button.on,.m.on{background:#f2c14e;color:#1a1c21}input[type=range]{width:100%}label{display:block;margin:12px 0;font-size:14px}
+select,.opt input[type=number]{background:#3a3f49;color:#eef0f2;border:0;border-radius:8px;padding:10px;font:15px system-ui;width:100%;min-width:0}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.opt label{margin:0}#bar{position:fixed;left:0;right:0;bottom:0;background:#1a1c21;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}#bar button{padding:20px 4px;touch-action:manipulation}main{padding-bottom:96px!important}button{user-select:none;-webkit-user-select:none}#pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}#pads button{height:64px;font-size:12px;border:3px solid var(--k);padding:2px}#pads button.live{background:var(--k);color:#1a1c21}#pads button.wait{border-style:dashed}meter{width:100%}.t label{margin:0;width:100%;font-size:12px}.t.sel{outline:2px solid var(--k)}button.on,.m.on{background:#f2c14e;color:#1a1c21}input[type=range]{width:100%}label{display:block;margin:12px 0;font-size:14px}
 </style></head><body><main>
 <h1>Loopera</h1><p id="msg" role="status">Usá auriculares. Tocá un círculo para grabar el primer loop y volvé a tocarlo para cerrarlo.</p>
 <div id="ring"><div id="time">0.0</div></div>
@@ -25,7 +50,10 @@ select,.opt input[type=number]{background:#3a3f49;color:#eef0f2;border:0;border-
 <label>Ritmo<select id="drum"><option value="0">Sin batería</option><option value="1">Pop</option><option value="2">Cumbia</option><option value="3">Balada</option></select></label>
 <button id="click">Metrónomo</button><button id="sync" class="on">Ajustar al compás</button></div>
 <label>Volumen de ritmo<input id="dv" type="range" min="0" max="1" step=".05" value=".6"></label>
-<div id="tracks"></div>
+<label>Volumen del metrónomo<input id="mv" type="range" min="0" max="1" step=".05" value=".35"></label>
+<label>Ganancia del micrófono<input id="gain" type="range" min="1" max="12" step=".5" value="4"><meter id="lvl" min="0" max="1" high=".9" value="0" aria-label="Nivel de entrada"></meter></label>
+<p>Pads: prenden y apagan cada loop sin borrarlo.</p><div id="pads"></div>
+<div id="tracks"></div><div class="row"><button id="add">Agregar pista</button></div>
 <div class="opt"><select id="slot" aria-label="Proyecto"><option>Proyecto 1</option><option>Proyecto 2</option><option>Proyecto 3</option></select><div class="row"><button id="save">Guardar</button><button id="load">Abrir</button></div></div>
 <label>Ajuste de sincronía: <span id="lv">150</span> ms<input id="lat" type="range" min="0" max="500" step="5" value="150"></label>
 <div class="row"><button id="learn">Configurar pedal</button></div><p id="seen">Conectá el pedal por Bluetooth o USB antes de configurarlo.</p>
@@ -42,12 +70,13 @@ function drums(c){const p=PAT[$('#drum').value];if(!p)return 0;const st=beat()/4
  if(p[1][k]==='x')v+=(Math.random()*2-1)*Math.exp(-t*28)*.5;
  if(p[2][k]==='x')v+=(Math.random()*2-1)*Math.exp(-t*90)*.2;
  return v*$('#dv').value}
-function click(c){const b=beat(),x=c%b;if(x>R*.03)return 0;return Math.sin(x/R*2*Math.PI*(Math.floor(c/b)%4?900:1500))*.35}
-function fx(){const d=new Float32Array(Math.round(beat()*.75)),cb=[1557,1617,1491,1422].map(n=>({b:new Float32Array(Math.round(n*R/44100)),i:0})),lp=[0,0,0,0];let di=0;
- return p=>{let dry=0,se=0,sr=0;T.forEach((t,n)=>{if(!t.buf||t.mute)return;const a=.02+.98*t.tone*t.tone;lp[n]+=a*(t.buf[p]-lp[n]);const x=lp[n]*t.vol;dry+=x;se+=x*t.echo;sr+=x*t.rev});
+function click(c){const b=beat(),x=c%b;if(x>R*.03)return 0;return Math.sin(x/R*2*Math.PI*(Math.floor(c/b)%4?900:1500))*$('#mv').value}
+function fx(){const d=new Float32Array(Math.round(beat()*.75)),cb=[1557,1617,1491,1422].map(n=>({b:new Float32Array(Math.round(n*R/44100)),i:0})),lp=[];let di=0;
+ return p=>{let dry=0,se=0,sr=0;T.forEach((t,n)=>{if(!t.buf||t.mute)return;const a=.02+.98*t.tone*t.tone;lp[n]=(lp[n]||0)+a*(t.buf[p]-(lp[n]||0));const x=lp[n]*t.vol;dry+=x;se+=x*t.echo;sr+=x*t.rev});
   const e=d[di];d[di]=se+e*.4;di=(di+1)%d.length;let rv=0;for(const c of cb){const y=c.b[c.i];c.b[c.i]=sr+y*.8;c.i=(c.i+1)%c.b.length;rv+=y}
   return dry+e+rv*.2}}
-let mix=null,free=0;
+let mix=null,free=0,peak=0,dirty=false;
+function toggle(t){if(playing&&len&&rec===null)t.wait=!t.wait;else{t.mute=!t.mute;t.wait=false}draw()}
 async function init(mic=true){
  if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});R=ctx.sampleRate;mix=fx();
   node=ctx.createScriptProcessor(1024,1,1);node.onaudioprocess=process;node.connect(ctx.destination)}
@@ -57,13 +86,13 @@ async function init(mic=true){
   ctx.createMediaStreamSource(stream).connect(node)}
  return true}
 function process(e){
- const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),lag=lagN(),m=on('#click');
+ const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),lag=lagN(),m=on('#click'),g=+$('#gain').value,q=on('#sync')?beat()*4:len;for(const x of i)peak=Math.max(peak,Math.abs(x*g));
  for(let s=0;s<o.length;s++){let v=0;
   if(count>0){v=click(beat()*4-count);if(--count===0)free=0}
-  else if(rec!==null&&!len){chunks.push(i[s]);first++;v=drums(free)+(m?click(free):0);free++;
+  else if(rec!==null&&!len){chunks.push(i[s]*g);first++;v=drums(free)+(m?click(free):0);free++;
    if((target&&first>=target+lag)||first>=R*120)finish()}
-  else if(len){if(playing){v=mix(pos)+drums(pos)+(m?click(pos):0);
-    if(rec!==null)T[rec].buf[((pos-lag)%len+len)%len]+=i[s];pos=(pos+1)%len}}
+  else if(len){if(playing){if(pos%q===0)for(const t of T)if(t.wait){t.mute=!t.mute;t.wait=false;dirty=true}v=mix(pos)+drums(pos)+(m?click(pos):0);
+    if(rec!==null)T[rec].buf[((pos-lag)%len+len)%len]+=i[s]*g;pos=(pos+1)%len}}
   else if(m){v=click(free++)}
   o[s]=Math.tanh(v)}}
 function finish(){
@@ -90,12 +119,12 @@ async function tap(n){
  rec=n;say(count?'Cuatro golpes y entrás…':'Grabando '+t.n+'. Tocá de nuevo para terminar.');draw()}
 function empty(){if(T.every(t=>!t.buf)){len=pos=0}}
 const sl=(k,l,v,m=1)=>`<label>${l}<input type="range" data-k="${k}" min="0" max="${m}" step=".05" value="${v}"></label>`;
-T.forEach((t,n)=>{const d=document.createElement('section');d.className='t';d.style.setProperty('--k',cols[n]);
- d.innerHTML=`<b>${t.n}</b><button class="rec"></button>${sl('vol','Volumen',1,1.5)}${sl('tone','Filtro',1)}${sl('echo','Eco',0)}${sl('rev','Reverb',0)}<div class="row"><button class="m">Mute</button><button class="v">Reversa</button></div><div class="row"><button class="u">Deshacer</button><button class="r">Rehacer</button></div><div class="row"><button class="i">Importar</button><button class="x">Borrar</button></div><input type="file" accept="audio/*" hidden>`;
+function make(t,n){const d=document.createElement('section');d.className='t';d.style.setProperty('--k',cols[n]);
+ d.innerHTML=`<b>${t.n}</b><button class="rec"></button>${sl('vol','Volumen',1,3)}${sl('tone','Filtro',1)}${sl('echo','Eco',0)}${sl('rev','Reverb',0)}<div class="row"><button class="m">Apagar</button><button class="v">Reversa</button></div><div class="row"><button class="u">Deshacer</button><button class="r">Rehacer</button></div><div class="row"><button class="i">Importar</button><button class="x">Borrar</button></div><input type="file" accept="audio/*" hidden>`;
  $('#tracks').append(d);t.el=d;const q=s=>d.querySelector(s),f=q('input[type=file]');
  d.querySelectorAll('[data-k]').forEach(r=>r.oninput=()=>t[r.dataset.k]=+r.value);
  q('.rec').onclick=()=>tap(n);d.onpointerdown=()=>{if(sel!==n){sel=n;draw()}};
- q('.m').onclick=()=>{t.mute=!t.mute;draw()};
+ q('.m').onclick=()=>toggle(t);
  q('.v').onclick=()=>{close();if(t.buf){keep(t);t.buf.reverse();draw()}};
  const step=(a,b)=>{close();if(!a.length)return;b.push(t.buf);t.buf=a.pop();empty();draw()};
  q('.u').onclick=()=>step(t.undo,t.redo);q('.r').onclick=()=>step(t.redo,t.undo);
@@ -104,10 +133,15 @@ T.forEach((t,n)=>{const d=document.createElement('section');d.className='t';d.st
  f.onchange=async()=>{const file=f.files[0];f.value='';if(!file)return;close();await init(false);
   try{const a=await ctx.decodeAudioData(await file.arrayBuffer()),x=a.getChannelData(0),y=a.getChannelData(a.numberOfChannels-1);
    const m=len||Math.min(x.length,R*120),out=new Float32Array(m);for(let k=0;k<m;k++)out[k]=(x[k%x.length]+y[k%y.length])/2;
-   keep(t);len=m;t.buf=out;playing=true;say('Audio importado en '+t.n+'.');draw()}catch(e){say('No pude leer ese audio. Probá con WAV o MP3.')}}});
+   keep(t);len=m;t.buf=out;playing=true;say('Audio importado en '+t.n+'.');draw()}catch(e){say('No pude leer ese audio. Probá con WAV o MP3.')}}}
+T.forEach(make);
+function add(){if(T.length>=12)return say('Máximo 12 pistas.');const n=T.length;names[n]='Pista '+(n+1);cols[n]=cols[n%4];T.push({n:names[n],buf:null,undo:[],redo:[],vol:1,mute:false,tone:1,echo:0,rev:0});make(T[n],n);draw()}
+$('#add').onclick=add;
 function draw(){if(navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(25);T.forEach((t,n)=>{const q=s=>t.el.querySelector(s),r=q('.rec');r.classList.toggle('on',rec===n);t.el.classList.toggle('sel',sel===n);
- r.textContent=rec===n?'Terminar':t.buf?'Sumar':'Grabar';q('.m').classList.toggle('on',t.mute);q('.u').disabled=!t.undo.length;q('.r').disabled=!t.redo.length;
+ r.textContent=rec===n?'Terminar':t.buf?'Sumar':'Grabar';q('.m').classList.toggle('on',t.mute);q('.m').textContent=t.mute?'Encender':'Apagar';q('.u').disabled=!t.undo.length;q('.r').disabled=!t.redo.length;
  t.el.querySelectorAll('[data-k]').forEach(i=>i.value=t[i.dataset.k])});
+ const P=$('#pads');while(P.children.length<T.length){const k=P.children.length,b=document.createElement('button');b.style.setProperty('--k',cols[k]);b.onclick=()=>toggle(T[k]);P.append(b)}
+ T.forEach((t,k)=>{const b=P.children[k];b.disabled=!t.buf;b.className=(t.buf&&!t.mute?'live':'')+(t.wait?' wait':'');b.textContent=t.n+(t.wait?' …':t.buf?(t.mute?' off':' on'):'')});
  $('#play').textContent=$('#bp').textContent=playing?'Parar':'Tocar';$('#br').textContent=(rec!==null?'Terminar ':'Grabar ')+names[rec??sel];$('#bpm').disabled=!!len}
 $('#click').onclick=async()=>{await init(false);free=0;$('#click').classList.toggle('on')};
 $('#sync').onclick=()=>$('#sync').classList.toggle('on');
@@ -120,8 +154,8 @@ $('#save').onclick=async()=>{close();if(!len)return say('No hay nada para guarda
 $('#load').onclick=async()=>{close();await init(false);
  try{const p=await run(await db(),'readonly',o=>o.get($('#slot').value));if(!p)return say('Ese proyecto está vacío.');
   if(p.R!==R)return say('Se grabó con otro equipo de audio. Abrilo donde lo creaste.');
-  len=p.len;pos=0;$('#bpm').value=p.bpm;p.T.forEach((d,n)=>Object.assign(T[n],d,{undo:[],redo:[]}));mix=fx();say('Proyecto abierto.');draw()}catch(e){say('No se pudo abrir.')}};
-const ACT=[['rec','grabar',()=>tap(sel)],['next','cambiar de pista',()=>{sel=(sel+1)%4;draw()}],['play','parar o tocar',()=>$('#play').click()],['undo','deshacer',()=>T[sel].el.querySelector('.u').click()]];
+  len=p.len;pos=0;$('#bpm').value=p.bpm;while(T.length<p.T.length)add();T.forEach((t,n)=>Object.assign(t,p.T[n]||{buf:null},{undo:[],redo:[],wait:false}));mix=fx();say('Proyecto abierto.');draw()}catch(e){say('No se pudo abrir.')}};
+const ACT=[['rec','grabar',()=>tap(sel)],['next','cambiar de pista',()=>{sel=(sel+1)%T.length;draw()}],['play','parar o tocar',()=>$('#play').click()],['undo','deshacer',()=>T[sel].el.querySelector('.u').click()]];
 let map={'k:PageDown':'rec','k:ArrowDown':'rec','k:Enter':'rec','k:PageUp':'next','k:ArrowUp':'next','k: ':'play','k:ArrowRight':'next','k:ArrowLeft':'undo'},learn=-1,draft={},last=0;
 try{map=JSON.parse(localStorage.getItem('pedal'))||map}catch(e){}
 function ask(){if(learn<ACT.length){say('Pisá el pedal para: '+ACT[learn][1]+'. Para saltear, tocá el botón.');$('#learn').textContent='Saltear';return}
@@ -150,7 +184,7 @@ $('#wav').onclick=async()=>{close();if(!len)return say('Primero grabá un loop.'
  const blob=new Blob([v],{type:'audio/wav'});
  if(inClaude){if(!dl)return say('La descarga no está disponible acá. Usá la versión del ZIP.');try{await dl.save({filename:'mi-pista.wav',data:blob})}catch(e){say('No se guardó el archivo.')}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-pista.wav';a.click()};
-(function ui(){const p=len?pos/len:0,r=$('#ring');r.style.setProperty('--p',p*100+'%');r.style.setProperty('--c',rec!==null?'#e5484d':'#4fd1a5');
+(function ui(){$('#lvl').value=peak;peak*=.9;if(dirty){dirty=false;draw()}const p=len?pos/len:0,r=$('#ring');r.style.setProperty('--p',p*100+'%');r.style.setProperty('--c',rec!==null?'#e5484d':'#4fd1a5');
  $('#time').textContent=ctx?((len?pos:first)/R).toFixed(1):'0.0';requestAnimationFrame(ui)})();
 draw();
 if(!inClaude&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');

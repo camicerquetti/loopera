@@ -60,10 +60,10 @@ function fx(){const d=new Float32Array(Math.round(beat()*.75)),cb=[1557,1617,149
 return p=>{let dry=0,se=0,sr=0;side=0;const any=T.some(t=>t.solo);T.forEach((t,n)=>{if(!t.buf||t.mute||(any&&!t.solo))return;const a=.02+.98*t.tone*t.tone;lp[n]=(lp[n]||0)+a*(t.buf[p]-(lp[n]||0));let x=lp[n]*t.vol;if(t.drive)x=x*(1-t.drive)+Math.tanh(x*8)*.5*t.drive;if(t.trem)x*=1-t.trem*(.5+.5*Math.sin(4*Math.PI*p/beat()));side+=x*t.pan*.7;dry+=x;se+=x*t.echo;sr+=x*t.rev});
 const e=d[di];d[di]=se+e*.4;di=(di+1)%d.length;let rv=0;for(const c of cb){const y=c.b[c.i];c.b[c.i]=sr+y*.8;c.i=(c.i+1)%c.b.length;rv+=y}
 return dry+e+rv*.2}}
-let mix=null,free=0,peak=0,dirty=false;
+let tail=null,mix=null,free=0,peak=0,dirty=false;
 function toggle(t){if(playing&&len&&rec===null)t.wait=!t.wait;else{t.mute=!t.mute;t.wait=false}draw()}
 let mg=null;function comp(th,kn,ra,at,re){const c=ctx.createDynamicsCompressor();Object.entries({threshold:th,knee:kn,ratio:ra,attack:at,release:re}).forEach(([k,v])=>c[k].value=v);return c}
-function boost(b){let p=0;for(const x of b)p=Math.max(p,Math.abs(x));if(p>.01){const g=Math.min(8,.85/p);for(let k=0;k<b.length;k++)b[k]*=g}}
+function boost(b){let p=0;for(const x of b)p=Math.max(p,Math.abs(x));if(p>.01){const g=Math.min(8,.85/p);for(let k=0;k<b.length;k++)b[k]*=g;return g}return 1}
 async function init(mic=true){
 if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});R=ctx.sampleRate;mix=fx();
 node=ctx.createScriptProcessor(1024,1,2);node.onaudioprocess=process;const lim=comp(-3,0,20,.001,.1);node.connect(lim);lim.connect(ctx.destination)}
@@ -74,13 +74,13 @@ const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;mg=ct
 ctx.createMediaStreamSource(stream).connect(hp);hp.connect(mg);mg.connect(c);c.connect(node)}
 return true}
 function process(e){
-const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),o2=e.outputBuffer.getChannelData(1),lag=lagN(),m=on('#click'),g=1,q=on('#sync')?bar():len;for(const x of i)peak=Math.max(peak,Math.abs(x*g));
+const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),o2=e.outputBuffer.getChannelData(1),lag=lagN(),m=on('#click')&&(rec!==null||!len),g=1,q=on('#sync')?bar():len;for(const x of i)peak=Math.max(peak,Math.abs(x*g));
 for(let s=0;s<o.length;s++){let v=0;side=0;
 if(count>0){v=click(bar()-count);if(--count===0)free=0}
 else if(rec!==null&&!len){chunks.push(i[s]*g);first++;v=drums(free)+(m?click(free):0);free++;
-if((target&&first>=target+lag)||first>=R*120)finish()}
+if((target&&first>=target)||first>=R*120)finish()}
 else if(len){if(playing){if(pos%q===0)for(const t of T)if(t.wait){t.mute=!t.mute;t.wait=false;dirty=true}v=mix(pos)+drums(pos)+(m?click(pos):0);
-if(rec!==null)T[rec].buf[((pos-lag)%len+len)%len]+=i[s]*g;pos=(pos+1)%len}}
+if(tail){const x=T[tail.t].buf;if(tail.i<tail.n&&x&&x.length===tail.n){x[tail.i]+=i[s]*g*tail.g*Math.min(1,(tail.n-tail.i)/256);tail.i++}else tail=null}if(rec!==null)T[rec].buf[((pos-lag)%len+len)%len]+=i[s]*g;pos=(pos+1)%len}}
 else if(m){v=click(free++)}
 o[s]=Math.tanh(v-side);o2[s]=Math.tanh(v+side)}}
 function finish(){
@@ -88,7 +88,7 @@ const lag=lagN(),n=target||first-lag;
 if(n<R*.5){say('Muy corto. Grabá al menos medio segundo.')}
 else{const b=new Float32Array(n);for(let k=0;k<n;k++)b[k]=chunks[k+lag]||0;
 for(let k=0;k<256;k++){b[k]*=k/256;b[n-1-k]*=k/256}
-boost(b);len=n;pos=first%n;playing=true;T[rec].buf=b;say('Loop listo. Sumá capas en cualquier pista.')}
+const g=boost(b);tail={t:rec,i:Math.max(0,first-lag),n,g};len=n;pos=first%n;playing=true;T[rec].buf=b;say('Loop listo. Sumá capas en cualquier pista.')}
 chunks=[];first=target=0;rec=null;draw()}
 function close(){
 if(rec===null)return;

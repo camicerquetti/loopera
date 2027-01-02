@@ -93,7 +93,7 @@ function close(){
 if(rec===null)return;
 if(!len){
 if(count){count=0;rec=null;draw();return}
-if(on('#sync')&&first-lagN()>=R*.5){const b=bar();target=Math.max(1,Math.ceil((first-lagN())/b-.15))*b}
+if(on('#sync')&&first-lagN()>=R*.5){const b=bar();target=Math.max(1,Math.round((first-lagN())/b))*b}
 finish();return}
 if(!T[rec].undo.at(-1))boost(T[rec].buf);rec=null;draw()}
 function keep(t){t.undo.push(t.buf?t.buf.slice():null);if(t.undo.length>5)t.undo.shift();t.redo=[]}

@@ -30,6 +30,7 @@ canvas{width:100%;height:36px}.s.on{background:#f2c14e;color:#111}</style></head
 <h1>Loopera</h1><p id="msg" role="status">Usá auriculares. Tocá un círculo para grabar el primer loop y volvé a tocarlo para cerrarlo.</p>
 <div id="ring"><div id="time">0.0</div></div>
 <div class="row"><button id="play">Parar</button><button id="wav">Descargar WAV</button><button id="reset">Borrar todo</button></div>
+<label>Largo del loop<select id="fix"><option value="4" selected>4 compases (se cierra solo)</option><option value="2">2 compases (se cierra solo)</option><option value="8">8 compases (se cierra solo)</option><option value="0">Manual (con Terminar)</option></select></label>
 <div class="opt"><label>Tempo (BPM)<input id="bpm" type="number" min="40" max="220" value="90"></label>
 <label>Ritmo<select id="drum"><option value="0">Sin batería</option><option value="1">Pop</option><option value="2">Cumbia</option><option value="3">Balada</option></select></label>
 <button id="click">Metrónomo</button><button id="tap">Tap tempo</button><select id="sig" aria-label="Compás"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option></select><button id="sync" class="on">Ajustar al compás</button></div>
@@ -102,7 +103,7 @@ sel=n;if(rec===n)return close();
 if(opening||(rec!==null&&!len&&target))return;opening=true;const ok=await init();opening=false;if(!ok)return draw();
 close();if(rec!==null&&!len)return;const t=T[n];
 if(len){keep(t);if(!t.buf)t.buf=new Float32Array(len);playing=true}
-else{chunks=[];first=free=0;count=on('#sync')?bar():0}
+else{const F=+$('#fix').value;chunks=[];first=free=0;target=F*bar();count=on('#sync')||F?bar():0}
 rec=n;say(count?'Un compás de cuenta y entrás…':'Grabando '+t.n+'. Tocá de nuevo para terminar.');draw()}
 function empty(){if(T.every(t=>!t.buf)){len=pos=0}}
 const sl=(k,l,v,m=1)=>`<label>${l}<input type="range" data-k="${k}" min="0" max="${m}" step=".05" value="${v}"></label>`;

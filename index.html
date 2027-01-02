@@ -35,7 +35,7 @@ canvas{width:100%;height:36px}.s.on{background:#f2c14e;color:#111}</style></head
 <label>Largo del loop<select id="fix"><option value="4" selected>4 compases (se cierra solo)</option><option value="2">2 compases (se cierra solo)</option><option value="8">8 compases (se cierra solo)</option><option value="0">Manual (con Terminar)</option></select></label>
 <div class="opt"><label>Tempo (BPM)<input id="bpm" type="number" min="40" max="220" value="90"></label>
 <label>Ritmo<select id="drum"><option value="0">Sin batería</option><option value="1">Pop</option><option value="2">Cumbia</option><option value="3">Balada</option></select></label>
-<button id="click">Metrónomo</button><button id="tap">Tap tempo</button><select id="sig" aria-label="Compás"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option></select><button id="sync" class="on">Ajustar al compás</button></div>
+<button id="click" class="on">Metrónomo</button><button id="tap">Tap tempo</button><select id="sig" aria-label="Compás"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option></select><button id="sync" class="on">Ajustar al compás</button></div>
 <label>Volumen de ritmo<input id="dv" type="range" min="0" max="1" step=".05" value=".6"></label>
 <label>Volumen del metrónomo<input id="mv" type="range" min="0" max="1" step=".05" value=".35"></label>
 <label>Ganancia del micrófono<input id="gain" type="range" min="1" max="12" step=".5" value="4"><meter id="lvl" min="0" max="1" high=".9" value="0" aria-label="Nivel de entrada"></meter></label>
@@ -76,7 +76,7 @@ async function init(mic=true){
   ctx.createMediaStreamSource(stream).connect(hp);hp.connect(mg);mg.connect(c);c.connect(node)}
  return true}
 function process(e){
- const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),o2=e.outputBuffer.getChannelData(1),lag=lagN(),m=on('#click')&&(rec!==null||!len),g=1,q=on('#sync')?bar():len;for(const x of i)peak=Math.max(peak,Math.abs(x*g));
+ const i=e.inputBuffer.getChannelData(0),o=e.outputBuffer.getChannelData(0),o2=e.outputBuffer.getChannelData(1),lag=lagN(),m=on('#click')&&rec!==null,g=1,q=on('#sync')?bar():len;for(const x of i)peak=Math.max(peak,Math.abs(x*g));
  for(let s=0;s<o.length;s++){let v=0;side=0;
   if(count>0){v=click(bar()-count);if(--count===0)free=0}
   else if(rec!==null&&!len){chunks.push(i[s]*g);first++;v=drums(free)+(m?click(free):0);free++;
@@ -192,7 +192,7 @@ async function save(name,ch,R0=R){const C=ch.length,N=ch[0].length,v=new DataVie
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 function render(only,reps){const old=T.map(t=>[t.mute,t.solo]);if(only!==null)T.forEach((t,k)=>{t.mute=k!==only;t.solo=false});
  const m=fx();for(let k=0,w=Math.ceil(R*4/len)*len;k<w;k++)m(k%len);const N=len*reps,L=new Float32Array(N),Rt=new Float32Array(N);
- for(let k=0;k<N;k++){const x=m(k%len)+(only===null?drums(k%len):0);L[k]=Math.tanh(x-side);Rt[k]=Math.tanh(x+side)}
+ for(let k=0;k<N;k++){const x=m(k%len);L[k]=Math.tanh(x-side);Rt[k]=Math.tanh(x+side)}
  T.forEach((t,k)=>[t.mute,t.solo]=old[k]);return[L,Rt]}
 function resample(b,from,to){if(from===to)return b;const o=new Float32Array(Math.round(b.length*to/from));for(let k=0;k<o.length;k++){const x=k*from/to,i=x|0,a=b[i]||0;o[k]=a+((b[i+1]??a)-a)*(x-i)}return o}
 function out(name,ch,gain=1){const to=+$('#erate').value||R;if($('#ech').value==='1')ch=[ch[0].map((x,k)=>(x+ch[1][k])/2)];
@@ -205,7 +205,7 @@ function wave(c,b,col){c.width=200;c.height=36;const g=c.getContext('2d');if(!b)
 let taps=[];$('#tap').onclick=()=>{if(len)return say('Borrá los loops para cambiar el tempo.');const n=performance.now();if(n-taps.at(-1)>2000)taps=[];taps.push(n);taps=taps.slice(-5);
  if(taps.length>1){$('#bpm').value=Math.round(60000*(taps.length-1)/(n-taps[0]));if(ctx)mix=fx()}};
 (function ui(){$('#tracks').style.setProperty('--pos',(len?pos/len*100:0)+'%');$('#lvl').value=peak;peak*=.9;if(dirty){dirty=false;draw()}const p=len?pos/len:0,r=$('#ring');r.style.setProperty('--p',p*100+'%');r.style.setProperty('--c',rec!==null?'#e5484d':'#4fd1a5');
- $('#time').textContent=ctx?((len?pos:first)/R).toFixed(1):'0.0';requestAnimationFrame(ui)})();
+ $('#time').textContent=count>0?Math.floor((bar()-count)/beat())+1:rec!==null&&!len&&first<beat()?'¡YA!':ctx?((len?pos:first)/R).toFixed(1):'0.0';requestAnimationFrame(ui)})();
 draw();
 if(!inClaude&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 let edLen=0,back=null;
